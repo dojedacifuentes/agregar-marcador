@@ -218,3 +218,49 @@ td:first-child { width: 42%; font-weight: 600; }
   .lienzo.anima { transition: none; }
   .foco.ver::before, .foco.ver::after, .boton-marcador { animation: none; }
 }
+
+/* Demo: llevar el botón a la barra */
+.pasos-arrastre { margin: 4px 0 12px; padding-left: 22px; }
+.pasos-arrastre li { margin: 6px 0; }
+.demo-arrastre {
+  position: relative; margin: 20px 0 0; background: var(--papel); border: 1px solid var(--linea);
+  border-radius: var(--radio); overflow: hidden;
+}
+.demo-chrome { position: relative; }
+.demo-chrome img { display: block; width: 100%; height: auto; }
+/* tapa el marcador ya guardado hasta que el botón "aterriza" */
+.demo-tapa {
+  position: absolute; left: 82.4%; top: 74%; width: 12%; height: 18%; background: rgb(255, 224, 230);
+}
+.demo-zona-barra {
+  position: absolute; left: 0; right: 0; top: 70%; height: 27%;
+  border: 3px solid var(--clic); border-radius: 6px; opacity: 0; transition: opacity .3s;
+}
+.demo-arrastre.sobre .demo-zona-barra { opacity: 1; animation: zona 1s ease-in-out infinite; }
+@keyframes zona { 50% { box-shadow: 0 0 0 4px rgba(22,163,74,.25); } }
+.demo-rotulo { position: absolute; left: 2%; pointer-events: none; }
+.demo-rotulo span {
+  display: inline-block; background: var(--tinta); color: #fff; font-size: 13px; font-weight: 700;
+  padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+}
+.demo-rotulo-dir { left: 46%; top: 40%; }
+.demo-rotulo-barra { left: 50%; top: 100%; margin-top: 8px; z-index: 2; }
+.demo-rotulo-barra span { background: var(--clic); }
+.demo-rotulo-barra span::before { content: "↑ "; }
+.demo-pagina {
+  display: flex; align-items: center; gap: 14px; padding: 56px 24px 26px; background: #fafaf8;
+  border-top: 1px solid var(--linea); min-height: 120px;
+}
+.demo-origen { animation: none; pointer-events: none; }
+.demo-texto { color: var(--suave); font-size: 14px; }
+.demo-fantasma {
+  position: absolute; left: 0; top: 0; z-index: 3; animation: none; pointer-events: none; opacity: 0;
+  box-shadow: 0 8px 18px rgba(0,0,0,.25);
+}
+.demo-cursor { position: absolute; left: 0; top: 0; z-index: 4; width: 30px; height: 30px; opacity: 0; --s: 1; }
+.demo-arrastre figcaption { padding: 12px 20px 16px; color: var(--suave); font-size: 15px; border-top: 1px solid var(--linea); }
+@media (max-width: 700px) {
+  .demo-rotulo-dir { display: none; }
+  .demo-rotulo-barra { left: 30%; }
+  .demo-rotulo span { font-size: 11px; }
+}

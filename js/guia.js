@@ -370,3 +370,72 @@
 
   elegirRecorrido("marcador");
 })();
+
+// ---------- Demo: arrastrar el botón a la barra ----------
+(function () {
+  var demo = document.querySelector(".demo-arrastre");
+  if (!demo || !demo.animate) return;
+  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var origen = demo.querySelector(".demo-origen");
+  var fantasma = demo.querySelector(".demo-fantasma");
+  var cursor = demo.querySelector(".demo-cursor");
+  var tapa = demo.querySelector(".demo-tapa");
+  var chrome = demo.querySelector(".demo-chrome");
+  if (quieto) { tapa.style.opacity = 0; return; }
+
+  function rel(el) {
+    var d = demo.getBoundingClientRect(), b = el.getBoundingClientRect();
+    return { x: b.left - d.left, y: b.top - d.top, w: b.width, h: b.height };
+  }
+  function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function ciclo() {
+    var o = rel(origen), c = rel(chrome);
+    // destino: el hueco de la barra (82.4 % del ancho, 83 % del alto de la captura)
+    var dx = c.x + c.w * 0.83, dy = c.y + c.h * 0.83;
+    var f0 = { x: o.x, y: o.y }, f1 = { x: dx - o.w * 0.2, y: dy - o.h / 2 };
+    var cOff = { x: o.w * 0.35, y: o.h * 0.55 };
+    tapa.style.opacity = 1;
+    demo.classList.remove("sobre");
+    fantasma.style.opacity = 0;
+    var t = function (p, extra) { return "translate(" + p.x + "px," + p.y + "px)" + (extra || ""); };
+
+    // 1) entra el cursor sobre el botón
+    return cursor.animate([
+      { opacity: 0, transform: t({ x: f0.x + cOff.x + 90, y: f0.y + cOff.y + 40 }) },
+      { opacity: 1, transform: t({ x: f0.x + cOff.x, y: f0.y + cOff.y }) }
+    ], { duration: 700, easing: "ease-out", fill: "forwards" }).finished
+      .then(function () { return esperar(250); })
+      .then(function () {
+        // 2) "toma" el botón y sube hasta la barra
+        fantasma.style.opacity = 1;
+        demo.classList.add("sobre");
+        var opc = { duration: 1500, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" };
+        var a = fantasma.animate([{ transform: t(f0, " scale(1)") }, { transform: t(f0, " scale(1.06) rotate(-3deg)"), offset: .15 }, { transform: t(f1, " scale(.8) rotate(0)") }], opc);
+        cursor.animate([{ transform: t({ x: f0.x + cOff.x, y: f0.y + cOff.y }) }, { transform: t({ x: f1.x + cOff.x * .8, y: f1.y + cOff.y * .8 }) }], opc);
+        return a.finished;
+      })
+      .then(function () { return esperar(200); })
+      .then(function () {
+        // 3) suelta: aparece en la barra
+        demo.classList.remove("sobre");
+        fantasma.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+        tapa.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" });
+        cursor.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 600, fill: "forwards" });
+        return esperar(2600);
+      })
+      .then(function () {
+        fantasma.style.opacity = 0;
+        fantasma.getAnimations().forEach(function (x) { x.cancel(); });
+        tapa.getAnimations().forEach(function (x) { x.cancel(); });
+        return esperar(400);
+      })
+      .then(ciclo);
+  }
+
+  // empieza cuando la demo se ve
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { io.disconnect(); ciclo(); }
+  }, { threshold: .4 });
+  io.observe(demo);
+})();

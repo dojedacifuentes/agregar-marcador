@@ -31,8 +31,12 @@
     <div class="opciones">
       <div class="opcion">
         <h3>Forma rápida: arrastra el botón</h3>
-        <p>Con la barra de marcadores visible (<kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>B</kbd>), arrastra este botón hasta la barra y suéltalo.</p>
-        <p class="arrastre"><a id="enlace-marcador" class="boton-marcador" href="#" draggable="true">calificar moodle</a><span class="flecha-arrastre" aria-hidden="true">↑ arrástralo a tu barra</span></p>
+        <p class="arrastre"><a id="enlace-marcador" class="boton-marcador" href="#" draggable="true">calificar moodle</a><span class="flecha-arrastre" aria-hidden="true">↑ arrástralo a tu barra de marcadores</span></p>
+        <ol class="pasos-arrastre">
+          <li><b>Busca la barra de marcadores:</b> es la franja de tus favoritos, justo debajo de la barra de direcciones (donde escribes las páginas). Mira la imagen de abajo.</li>
+          <li><b>Si no la ves,</b> pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>B</kbd>, o abre el menú <b>⋮</b> de Chrome → <b>Marcadores y listas</b> → <b>Mostrar barra de marcadores</b>.</li>
+          <li><b>Mantén presionado</b> el botón «calificar moodle» de arriba, <b>llévalo hasta la barra</b> y <b>suéltalo</b> ahí.</li>
+        </ol>
         <p class="nota">No hagas clic en él aquí: solo funciona dentro de una tarea de Moodle.</p>
       </div>
       <div class="opcion">
@@ -48,6 +52,23 @@
         </details>
       </div>
     </div>
+
+    <figure class="demo-arrastre" aria-label="Animación: el botón calificar moodle se arrastra hasta la barra de marcadores de Chrome">
+      <div class="demo-chrome">
+        <img src="img/barra-chrome.webp" alt="Parte superior de Chrome: pestañas, barra de direcciones y barra de marcadores">
+        <div class="demo-tapa"></div>
+        <div class="demo-zona-barra"></div>
+        <div class="demo-rotulo demo-rotulo-dir"><span>Barra de direcciones</span></div>
+        <div class="demo-rotulo demo-rotulo-barra"><span>Barra de marcadores: aquí lo sueltas</span></div>
+      </div>
+      <div class="demo-pagina">
+        <span class="boton-marcador demo-origen">calificar moodle</span>
+        <span class="demo-texto">Esta guía</span>
+      </div>
+      <span class="boton-marcador demo-fantasma" aria-hidden="true">calificar moodle</span>
+      <div class="cursor demo-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2 L4 20 L9 15.5 L12.2 22 L15 20.7 L11.8 14.3 L18.5 14.3 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+      <figcaption>Así se lleva el botón a la barra: mantén presionado, sube hasta la franja de marcadores y suelta. Queda como «calificar moodle» junto a tus otros favoritos.</figcaption>
+    </figure>
   </section>
 
   <section class="bloque" id="paso-a-paso">
