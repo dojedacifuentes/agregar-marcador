@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calificar en Moodle con el marcador · Guía paso a paso</title>
+<meta name="description" content="Cómo crear el marcador «calificar moodle» y calificar entregas con el formulario clásico mientras el botón «Calificar» no funciona.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23b8334f'/><path d='M10 6h12v20l-6-5-6 5z' fill='white'/></svg>">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <p class="antetitulo">Guía para el equipo docente</p>
+    <h1>Cómo calificar en Moodle mientras «Calificar» no funciona</h1>
+    <p class="bajada">Mientras se repara el servidor, el botón «Calificar» de las tareas se queda cargando y muestra «undefined». Con un marcador de Chrome llamado <b>calificar moodle</b> se abre el formulario clásico, con la entrega y la rúbrica, y se califica igual que siempre.</p>
+    <ul class="claves">
+      <li>El marcador solo cambia de página dentro de nuestro Moodle: no guarda notas ni cambia nada.</li>
+      <li>La nota se guarda únicamente al pulsar «Guardar cambios».</li>
+      <li>Es provisorio: cuando el servidor quede reparado, se borra el marcador.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="contenedor">
+
+  <section class="bloque" id="instalar">
+    <h2><span class="num">1</span> Crea el marcador (una sola vez)</h2>
+    <div class="opciones">
+      <div class="opcion">
+        <h3>Forma rápida: arrastra el botón</h3>
+        <p>Con la barra de marcadores visible (<kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>B</kbd>), arrastra este botón hasta la barra y suéltalo.</p>
+        <p class="arrastre"><a id="enlace-marcador" class="boton-marcador" href="#" draggable="true">calificar moodle</a><span class="flecha-arrastre" aria-hidden="true">↑ arrástralo a tu barra</span></p>
+        <p class="nota">No hagas clic en él aquí: solo funciona dentro de una tarea de Moodle.</p>
+      </div>
+      <div class="opcion">
+        <h3>Forma manual: copia el código exacto</h3>
+        <p>Si arrastrar no funciona, copia el código y sigue los pasos A a F de abajo.</p>
+        <div class="acciones-codigo">
+          <button type="button" class="boton" data-copiar>Copiar código</button>
+          <a class="boton secundario" href="marcador-calificar-moodle.txt" download>Descargar .txt</a>
+        </div>
+        <details class="codigo">
+          <summary>Ver el código</summary>
+          <pre><code id="codigo"></code></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="paso-a-paso">
+    <h2><span class="num">2</span> Paso a paso con imágenes</h2>
+    <div class="recorridos" role="tablist" aria-label="Recorridos"></div>
+
+    <div class="visor">
+      <div class="escenario" aria-live="polite">
+        <div class="lienzo">
+          <img class="captura" alt="">
+          <div class="capa"></div>
+        </div>
+        <button type="button" class="alejar" title="Ver la pantalla completa" aria-pressed="false">Ver completa</button>
+      </div>
+
+      <div class="panel">
+        <div class="contador"></div>
+        <h3 class="titulo-paso"></h3>
+        <p class="texto-paso"></p>
+        <div class="copiar-en-paso" hidden>
+          <button type="button" class="boton" data-copiar>Copiar código</button>
+        </div>
+        <div class="navegacion">
+          <button type="button" class="boton secundario anterior">← Anterior</button>
+          <button type="button" class="boton siguiente">Siguiente →</button>
+        </div>
+        <div class="puntos" aria-hidden="true"></div>
+        <p class="ayuda-teclado">También puedes usar las flechas ← → del teclado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="no-usar">
+    <h2><span class="num">3</span> Botones que no se usan</h2>
+    <table>
+      <thead><tr><th>Botón</th><th>Por qué no</th></tr></thead>
+      <tbody>
+        <tr><td>Los primeros tres puntos, junto a «Enviado para calificar»</td><td>Abren opciones sobre el trabajo del estudiante, como editar, bloquear o eliminar la entrega</td></tr>
+        <tr><td>Botón rojo «Calificar» sobre la lista, junto a «Limpiar todo»</td><td>Abre la pantalla que se queda cargando</td></tr>
+        <tr><td>«Anterior» y «Siguiente» al pie del formulario</td><td>Llevan a otra actividad del curso, no a otro estudiante</td></tr>
+        <tr><td>Nombre subrayado del estudiante</td><td>Abre su perfil, no la calificación</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bloque" id="problemas">
+    <h2><span class="num">4</span> Si algo sale mal</h2>
+    <table>
+      <thead><tr><th>Qué ves</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td>Pantalla gris que se queda cargando, con «undefined»</td><td>Pulsa el marcador en esa misma pantalla: abre el formulario del mismo estudiante. Mira el recorrido «Si sale «undefined»» arriba.</td></tr>
+        <tr><td>Aviso «no hay entregas en esta lista»</td><td>Nadie ha entregado esa tarea con el filtro actual. Elige otra tarea.</td></tr>
+        <tr><td>Aviso «abre la lista Entregas de una tarea…»</td><td>Pulsaste el marcador fuera de una tarea. Vuelve a la lista «Entregas» y púlsalo ahí.</td></tr>
+        <tr><td>Al pulsar el marcador no pasa nada</td><td>Revisa que su URL empiece con <code>javascript:</code>: clic derecho en el marcador → «Editar…».</td></tr>
+        <tr><td>El nombre del formulario no es el que elegiste</td><td>Pulsa «Cancelar» y vuelve a abrirlo desde la lista.</td></tr>
+      </tbody>
+    </table>
+    <p class="cierre">Cuando el servidor quede reparado se avisará al equipo. Desde ese momento, clic derecho en <b>calificar moodle</b> → <b>«Eliminar»</b>, y vuelve a usar «Calificar» normalmente.</p>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor">Las imágenes son del aula real; los nombres, correos y archivos de estudiantes van difuminados.</div>
+</footer>
+
+<div class="aviso" role="status" hidden></div>
+
+<script src="js/codigo.js"></script>
+<script src="js/pasos.js"></script>
+<script src="js/guia.js"></script>
+</body>
+</html>
